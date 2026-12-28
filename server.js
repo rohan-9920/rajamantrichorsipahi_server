@@ -7,6 +7,13 @@ const path = require('path');
 const app = express();
 app.use(cors());
 
+const cors = require("cors");
+
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST"]
+}));
+
 const clientDir = path.join(__dirname, '..', 'client');
 app.use(express.static(clientDir));
 
